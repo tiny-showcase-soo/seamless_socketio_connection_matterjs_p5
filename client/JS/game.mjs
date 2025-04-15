@@ -61,11 +61,8 @@ new p5(p5=>{
     })
 
     socket.on('quitting', onlineId=>{
-        for(let i = onlinePlayers.length-1; i >= 0; i--){
-            if(onlinePlayers[i].id == onlineId){
-                onlinePlayers.splice(i, 1)
-            }
-        }
+        for(let i = onlinePlayers.length-1; i >= 0; i--)
+            if(onlinePlayers[i].id == onlineId) onlinePlayers.splice(i, 1)
     })
 
     p5.preload=()=>{
@@ -82,36 +79,24 @@ new p5(p5=>{
     p5.draw=()=>{
         p5.background(25)
 
-        if(p5.keyIsDown(65)){
-            localPLayer.position.x -= 0.1
-        }
-        if(p5.keyIsDown(68)){
-            localPLayer.position.x += 0.1
-        }
-        if(p5.keyIsDown(83)){
-            localPLayer.position.y += 0.1
-        }
-        if(p5.keyIsDown(87)){
-            localPLayer.position.y -= 0.1
-        }
+        if(p5.keyIsDown(65)) localPLayer.position.x -= 0.1
+        if(p5.keyIsDown(68)) localPLayer.position.x += 0.1
+        if(p5.keyIsDown(83)) localPLayer.position.y += 0.1
+        if(p5.keyIsDown(87)) localPLayer.position.y -= 0.1
 
         localGameState.update()
         localGraphic.update()
         localGraphic.display()
 
-        for(let i = onlinePlayers.length-1; i >= 0; i--){
-            onlinePlayers[i].display()
-        }
+        for(let i = onlinePlayers.length-1; i >= 0; i--) onlinePlayers[i].display()
 
         Engine.update(engine)
 
-        if(socket.id){
-            socket.emit('gaming', {
-                id: socket.id,
-                x: localGameState.x,
-                y: localGameState.y
-            })
-        }
+        socket.id && socket.emit('gaming', {
+            id: socket.id,
+            x: localGameState.x,
+            y: localGameState.y
+        })
     }
 })
 
